@@ -6,7 +6,7 @@ import { register } from "riot";
 import init from "./custom-event-handling/init";
 
 import * as loadingBar from "./loading-bar";
-import { setServerRendering } from "./server-rendering";
+import setServerRendering from "./server-rendering/setServerRendering";
 
 import RhmNavigate from "./rhm-navigate.riot";
 import RhmRouter from "./rhm-router.riot";

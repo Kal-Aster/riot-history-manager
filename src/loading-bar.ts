@@ -1,4 +1,4 @@
-import { isServerRendering } from "./server-rendering";
+import isServerRendering from "./server-rendering/isServerRendering";
 
 let loadingBar: HTMLElement | null = null;
 let loadingBarContainer: HTMLElement | null = null;
