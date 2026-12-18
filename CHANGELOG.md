@@ -1,6 +1,12 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [6.1.0] - 2026-12-18
+- add `setServerRendering`, which skips the loading bar and dispatches routerload as soon as loading completes
+- `setColor` remembers the color instead of creating the loading bar to paint it
+- listen for routerload before releasing the loading bar
+- update dev dependencies, among them rollup 5 and express 5
+
 ## [6.0.2] - 2026-07-19
 - update history-manager to 3.5.1
 

@@ -6,6 +6,7 @@ import { register } from "riot";
 import init from "./custom-event-handling/init";
 
 import * as loadingBar from "./loading-bar";
+import setServerRendering from "./server-rendering/setServerRendering";
 
 import RhmNavigate from "./rhm-navigate.riot";
 import RhmRouter from "./rhm-router.riot";
@@ -24,4 +25,4 @@ const components = {
     RhmRoute
 };
 
-export { components, loadingBar };
+export { components, loadingBar, setServerRendering };

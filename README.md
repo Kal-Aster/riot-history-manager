@@ -68,3 +68,14 @@ Following a more concise explanation:
 6. previousRoute.unmount()
 7. `display: block`
 8. currentRoute.dispatchToChildren("route")
+
+### Server rendering
+When the app is rendered on a server, call `setServerRendering(true)` before the router starts:
+
+```js
+import { setServerRendering } from "riot-history-manager";
+
+setServerRendering(true);
+```
+
+The loading bar is then never created nor animated, and "routerload" is dispatched on `document` as soon as the last `need-loading` element fires "load", so the server can serialize the page at that moment.
