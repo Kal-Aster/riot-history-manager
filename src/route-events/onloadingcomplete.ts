@@ -36,9 +36,6 @@ export default function onloadingcomplete(
     return;
   }
   const currentEl = currentMount.el!;
-  if (loadingBar.claimed(claimer)) {
-    loadingBar.release(claimer);
-  }
   const routerUNROUTE = router[UNROUTE_METHOD];
   let reachedRouterLoad = false;
   let unrouted = false;
@@ -56,6 +53,11 @@ export default function onloadingcomplete(
   };
 
   window.addEventListener("routerload", onrouterload, true);
+
+  // released only once listening, so a routerload dispatched by the release itself is not missed
+  if (loadingBar.claimed(claimer)) {
+    loadingBar.release(claimer);
+  }
 
   function onrouterload() {
     window.removeEventListener("routerload", onrouterload, true);
