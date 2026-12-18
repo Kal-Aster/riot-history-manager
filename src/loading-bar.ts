@@ -1,3 +1,5 @@
+import { isServerRendering } from "./server-rendering";
+
 let loadingBar: HTMLElement | null = null;
 let loadingBarContainer: HTMLElement | null = null;
 let color: { r: number, g: number, b: number } = { r: 250, g: 120, b: 30 };
@@ -94,6 +96,10 @@ export function claim(claimer: any): void {
     }
     // ricomincia il progresso della barra, gestita da un altro processo
     actualClaimedBy = claimer;
+    if (isServerRendering()) {
+        loadingDone = false;
+        return;
+    }
     claimedWhenVisible = getLoadingElements().container.style.display === "block" ? loadingProgress : 5;
     loadingProgress = 5;
     loadingDone = false;
@@ -112,6 +118,10 @@ export function release(claimer: any): void {
     }
     // console.log("claim end at", Date.now() - lastClaim + "ms");
     loadingDone = true;
+    // sul server non c'è una barra da completare: il caricamento è finito adesso
+    if (isServerRendering()) {
+        dispatchRouterLoad();
+    }
 }
 export function isLoading(): boolean {
     return nextFrame != null;
