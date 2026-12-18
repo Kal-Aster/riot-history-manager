@@ -1,19 +1,20 @@
 let loadingBar: HTMLElement | null = null;
 let loadingBarContainer: HTMLElement | null = null;
+let color: { r: number, g: number, b: number } = { r: 250, g: 120, b: 30 };
 
 function getLoadingElements() {
     let container = loadingBarContainer;
     if (container === null) {
         (container = loadingBarContainer = document.body.appendChild(document.createElement("div"))).setAttribute(
             "style",
-            "position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 999999; background: rgba(250, 120, 30, .5); display: none;"
+            `position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 999999; background: rgb(${color.r},${color.g},${color.b},0.5); display: none;`
         );
     }
     let bar = loadingBar;
     if (bar === null) {
         (bar = loadingBar = container!.appendChild(document.createElement("div"))).setAttribute(
             "style",
-            "height: 100%; width: 100%; background: rgb(250, 120, 30) none repeat scroll 0% 0%; transform-origin: center left;"
+            `height: 100%; width: 100%; background: rgb(${color.r},${color.g},${color.b}) none repeat scroll 0% 0%; transform-origin: center left;`
         );
     }
     return {
@@ -120,8 +121,12 @@ const rgbRegex: RegExp = /^\s*rgb\s*\(\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s
 const shortHexRegex: RegExp = /^\s*#([0-9a-fA-F])([0-9a-fA-F])([0-9a-fA-F])\s*$/;
 const hexRegex: RegExp = /^\s*#([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})\s*$/;
 
+// il colore è ricordato e applicato alla barra quando esiste, senza crearla
 function applyColor(r: number, g: number, b: number): void {
-    const { container: loadingBarContainer, bar: loadingBar } = getLoadingElements();
+    color = { r, g, b };
+    if (loadingBar === null || loadingBarContainer === null) {
+        return;
+    }
     loadingBar.style.background = `rgb(${r},${g},${b})`;
     loadingBarContainer.style.background = `rgb(${r},${g},${b},0.5)`;
 }
