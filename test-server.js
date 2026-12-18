@@ -59,7 +59,7 @@ function calculateRelativePath(route) {
     return '';
 }
 
-app.get('*', (req, res) => {
+app.get('/{*splat}', (req, res) => {
     const route = req.path || '/';
 
     const relativePath = calculateRelativePath(route);

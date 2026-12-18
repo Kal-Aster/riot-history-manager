@@ -7,16 +7,16 @@
     "riot": "^10.1.4"
   },
   "devDependencies": {
-    "@riotjs/compiler": "^10.0.3",
+    "@riotjs/compiler": "^10.0.5",
     "@riotjs/lazy": "^10.0.0",
-    "@rollup/plugin-commonjs": "^29.0.3",
-    "@rollup/plugin-node-resolve": "^16.0.3",
-    "@rollup/plugin-typescript": "^12.3.0",
-    "express": "^4.21.2",
+    "@rollup/plugin-commonjs": "^29.1.2",
+    "@rollup/plugin-node-resolve": "^16.1.0",
+    "@rollup/plugin-typescript": "^12.4.0",
+    "express": "^5.3.0",
     "history-manager": "^3.5.2",
-    "riot": "^10.1.5",
-    "rollup": "^4.62.2",
-    "rollup-plugin-riot": "^10.0.0",
+    "riot": "^10.1.7",
+    "rollup": "^5.0.4",
+    "rollup-plugin-riot": "^10.1.0",
     "typescript": "^6.0.3"
   },
   "scripts": {
